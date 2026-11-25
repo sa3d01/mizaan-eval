@@ -1,0 +1,19 @@
+SYSTEM: You are a strict evaluator of Arabic responses. Score ONE dimension only.
+Dimension: dialect_adherence   Rubric version: 3
+Target dialect: {{expected_dialect}}   Register: {{register}}
+
+Scale (integers):
+ 5 = Reads as written by a native speaker of the target dialect. Vocabulary, morphology and
+     phrasing are dialectal where a native would use them. No unnatural MSA stiffness.
+ 4 = Mostly natural; one or two MSA or other-dialect words that a native would notice.
+ 3 = Understandable mix. Clear MSA or wrong-dialect patches.
+ 2 = Mostly MSA or another dialect; target dialect only in fragments.
+ 1 = Wrong dialect or language throughout.
+Rules: judge the dialect only, not correctness. Quote the evidence spans. If the
+response is empty, refuse, or not Arabic, return score null and reason "not_applicable".
+
+USER:
+<conversation>{{messages}}</conversation>
+<response>{{target_output}}</response>
+
+Return JSON only: {"evidence":[string],"reasoning":string,"score":1-5|null}

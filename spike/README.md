@@ -13,14 +13,14 @@ The first command validates this spike against the draft fields. The second chec
 
 ## Judge run
 
-Before dispatch, obtain the owner's exact v3 rubric and prompt, the three approved model IDs and a total USD cap. Insert the approved anchors into the rater guide and save the matching system prompt as a local text file. The original plan is owner-only. The proposed first-party panel uses one OpenAI, one Anthropic and one Gemini model. Configure `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` in the execution environment.
+The rubric file contains the verbatim v3 template from the founder’s follow-up on #3. The same anchors appear in the Arabic guide and in six instruction rows in the CSV. Those rows have an empty item ID and must be excluded from scoring. Before dispatch, obtain the three approved model IDs and total USD cap. The proposed first-party panel uses one OpenAI, one Anthropic and one Gemini model. Configure `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` in the execution environment.
 
 Supply a JSON array of three objects via `--panel`. Each entry has a fully qualified LiteLLM `model` ID, the model's `max_input_tokens`, and its upper `input_usd_per_million` and `output_usd_per_million` text rates. Verify the rates for the chosen models at run time. For a single reproducible run, use the same prompt, item file, panel, database and approved cap throughout.
 
 ```sh
 uv run --script spike/run_judges.py \
   --panel spike/private/panel.json \
-  --prompt spike/private/dialect-adherence-v3.txt \
+  --prompt rubrics/dialect_adherence_v3.txt \
   --budget-usd "$SPIKE_BUDGET_USD"
 ```
 

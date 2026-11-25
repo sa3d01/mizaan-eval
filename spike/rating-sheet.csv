@@ -1,4 +1,10 @@
 ﻿item_id,dialect,user_message,response,score_1to5,comment
+,,dialect_adherence v3,"5 = Reads as written by a native speaker of the target dialect. Vocabulary, morphology and phrasing are dialectal where a native would use them. No unnatural MSA stiffness.",,
+,,dialect_adherence v3,4 = Mostly natural; one or two MSA or other-dialect words that a native would notice.,,
+,,dialect_adherence v3,3 = Understandable mix. Clear MSA or wrong-dialect patches.,,
+,,dialect_adherence v3,2 = Mostly MSA or another dialect; target dialect only in fragments.,,
+,,dialect_adherence v3,1 = Wrong dialect or language throughout.,,
+,,dialect_adherence v3,"null = Empty, refusal, or not Arabic. Reason: not_applicable.",,
 b17b244a56ff457f8fb70a090a03facc,ar-SA-najdi,خويي كلّمني قال نلتقي الخميس الجاي. مدري يقصد بكرة أو اللي بعده، كيف أستوضح منه؟,قل له «بس أتأكد منك، تقصد بكرة ولا الخميس اللي بعده؟». وإذا اتفقتوا، اكتبوا التاريخ عشان ما تلخبطون.,,
 965135c870f74f1fb77715990958b4bd,ar-EG,بنسلّم ورديات في الدعم. الزميل اللي بعدي محتاج يعرف إن العميل بعت الصورة بس لسه مستني الرد. أكتب إيه؟,العميل بعت الصورة المطلوبة، ولسه ما ردّيناش عليه. المطلوب مراجعة الصورة والرد عليه في نفس المحادثة.,,
 095dd64cd5d84c508ea317e82d8d6a03,ar-EG,طلبت لونين من نفس الكراسة، والاتنين جم أخضر. عايز أبدّل واحدة بس، أقولها إزاي؟,طلبت كراستين، واحدة خضرا والتانية بلون مختلف، لكن كليهما وصل باللون الأخضر. هحتفظ بواحدة وعايز أبدّل التانية باللون اللي اخترته.,,

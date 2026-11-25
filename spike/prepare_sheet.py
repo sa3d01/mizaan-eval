@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -12,8 +13,20 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "packs/spike-judge-v0/cases.jsonl"
 DEFAULT_ITEMS = ROOT / "spike/items.jsonl"
 DEFAULT_SHEET = ROOT / "spike/rating-sheet.csv"
+RUBRIC = ROOT / "rubrics/dialect_adherence_v3.txt"
 BLIND_FIELDS = ("item_id", "dialect", "user_message", "response")
 COLUMNS = (*BLIND_FIELDS, "score_1to5", "comment")
+
+
+def instructions() -> list[str]:
+    scale = RUBRIC.read_text(encoding="utf-8").split("Scale (integers):\n")[1]
+    scale = scale.split("\nRules:", 1)[0]
+    anchors = re.findall(r"^ ([1-5]) = (.*(?:\n     .*)*)$", scale, re.MULTILINE)
+    if [value for value, _ in anchors] != list("54321"):
+        raise ValueError("Expected all five v3 rating anchors")
+    return [f"{value} = {' '.join(anchor.split())}" for value, anchor in anchors] + [
+        "null = Empty, refusal, or not Arabic. Reason: not_applicable."
+    ]
 
 
 def render(cases_path: Path, items_path: Path) -> bytes:
@@ -51,6 +64,9 @@ def render(cases_path: Path, items_path: Path) -> bytes:
     result = io.StringIO(newline="")
     writer = csv.DictWriter(result, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
+    # Instruction rows have no item ID. Only identified responses receive a rating.
+    for text in instructions():
+        writer.writerow({"user_message": "dialect_adherence v3", "response": text})
     for row in rows:
         writer.writerow({key: row[key] for key in BLIND_FIELDS})
     return result.getvalue().encode("utf-8-sig")
