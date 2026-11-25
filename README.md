@@ -28,12 +28,7 @@ mizaan/
   docs/       # pack spec, rubric spec, runbooks
 ```
 
-**Done when:** this layout is created (empty packages with pyproject/package.json), README written from this text, CI runs lint + tests on PR. (A README could not be committed automatically; this issue replaces it.)
-
 **Gate discipline:** until the week 6 gate says customers will pay, only CLI, packs and judge get engineering time. No dashboard or API before then.
-
----
-Phase: phase:1-weeks-1-2. Source plan: see issue #1.
 
 ## Local development
 
@@ -42,6 +37,6 @@ Run `make dev` to sync all Python 3.12 workspace packages, install the pnpm
 workspace and register the pre-commit hooks. This command exits when setup is
 complete. The skeleton has no application server to start.
 
-Run `make check` for the same lint, formatting, type and test checks used on
-pull requests. To run a single check, use `make lint`, `make type-check` or
-`make test`.
+The pre-commit hooks run Ruff lint and formatting. Run `make check` for the
+full suite that CI runs on pull requests and pushes to `main`. To run a single
+check, use `make lint`, `make type-check` or `make test`.

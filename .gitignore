@@ -7,3 +7,9 @@ __pycache__/
 .ruff_cache/
 dist/
 node_modules/
+.env*
+!.env.example
+.next/
+.DS_Store
+coverage/
+*.log
