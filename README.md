@@ -34,3 +34,14 @@ mizaan/
 
 ---
 Phase: phase:1-weeks-1-2. Source plan: see issue #1.
+
+## Local development
+
+From a Git checkout, use GNU Make, uv 0.13.9 and Node.js 24 with pnpm 11.25.0.
+Run `make dev` to sync all Python 3.12 workspace packages, install the pnpm
+workspace and register the pre-commit hooks. This command exits when setup is
+complete. The skeleton has no application server to start.
+
+Run `make check` for the same lint, formatting, type and test checks used on
+pull requests. To run a single check, use `make lint`, `make type-check` or
+`make test`.
