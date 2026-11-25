@@ -1,0 +1,6 @@
+{
+  "id": "spike-judge-v0",
+  "version": "0.1.0-draft",
+  "license": "LicenseRef-Mizaan-Private",
+  "splits": {"dev": "cases.jsonl"}
+}
