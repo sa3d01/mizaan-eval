@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mizaan pack manifest v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "license", "splits"],
+  "properties": {
+    "id": {"$ref": "#/$defs/nonblank"},
+    "version": {"$ref": "#/$defs/nonblank"},
+    "license": {"$ref": "#/$defs/nonblank"},
+    "description": {"$ref": "#/$defs/nonblank"},
+    "splits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dev"],
+      "properties": {
+        "dev": {"$ref": "#/$defs/splitPath"},
+        "test": {"$ref": "#/$defs/splitPath"}
+      }
+    }
+  },
+  "$defs": {
+    "nonblank": {"type": "string", "pattern": "\\S"},
+    "splitPath": {
+      "type": "string",
+      "description": "A POSIX path relative to the pack root, with no empty, dot or parent segments.",
+      "pattern": "^(?:[^/]+/)*[^/]+\\.jsonl$",
+      "not": {"pattern": "[\\\\:\\u0000-\\u001f]|(?:^|/)\\.{1,2}(?:/|$)"}
+    }
+  }
+}

@@ -1,0 +1,6 @@
+id: seed-v0
+version: 0.1.0-draft
+license: LicenseRef-Mizaan-Private
+description: Arabic development seeds pending native-speaker review.
+splits:
+  dev: dev.jsonl

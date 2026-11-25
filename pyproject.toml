@@ -10,6 +10,8 @@ dev = [
     "pre-commit>=4.7,<5",
     "pytest>=9.2,<10",
     "ruff>=0.17.6,<0.18",
+    "types-jsonschema",
+    "types-PyYAML",
 ]
 
 [tool.uv]

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mizaan evaluation case v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "dialect", "task_type", "register", "domain", "difficulty", "messages",
+    "context", "reference", "criteria", "expected_dialect", "tags", "source", "author_id"
+  ],
+  "properties": {
+    "id": {"$ref": "#/$defs/nonblank"},
+    "dialect": {"$ref": "#/$defs/dialect"},
+    "task_type": {"enum": ["comprehension", "generation", "rag", "tool_use", "safety"]},
+    "register": {"$ref": "#/$defs/nonblank"},
+    "domain": {"$ref": "#/$defs/nonblank"},
+    "difficulty": {"enum": ["easy", "medium", "hard"]},
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"enum": ["system", "user", "assistant"]},
+          "content": {"$ref": "#/$defs/nonblank"}
+        }
+      },
+      "contains": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {"role": {"const": "user"}}
+      }
+    },
+    "context": {"type": "string"},
+    "reference": {"type": "string"},
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["must_do", "must_not"],
+      "properties": {
+        "must_do": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonblank"}},
+        "must_not": {"type": "array", "items": {"$ref": "#/$defs/nonblank"}}
+      }
+    },
+    "expected_dialect": {"$ref": "#/$defs/dialect"},
+    "tags": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/nonblank"}},
+    "source": {
+      "description": "The pending synthetic source is permitted only in the development split.",
+      "enum": ["native-authored", "synthetic-reviewed", "licensed", "synthetic-reviewed-pending"]
+    },
+    "author_id": {"$ref": "#/$defs/nonblank"}
+  },
+  "$defs": {
+    "nonblank": {"type": "string", "pattern": "\\S"},
+    "dialect": {"enum": ["ar-SA-najdi", "ar-SA-hejazi", "ar-EG", "ar-MSA"]}
+  }
+}
