@@ -1,12 +1,14 @@
 import json
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 import pytest
 import yaml
 from mizaan_core.pack_validation import validate_pack
 
-SEED_PACK = Path(__file__).resolve().parents[1] / "packs" / "seed-v0"
+ROOT = Path(__file__).resolve().parents[1]
+SEED_PACK = ROOT / "packs" / "spike-judge-v0"
 PROMPT = "ممكن تلخص لي الإعلان عن ورشة الرسم في المكتبة وتقول لي الأدوات المطلوبة؟"
 
 
@@ -60,14 +62,26 @@ def test_seed_pack_with_installed_cli(tmp_path: Path) -> None:
     assert set(meta["splits"]) == {"dev"}
     data = (SEED_PACK / meta["splits"]["dev"]).read_text(encoding="utf-8")
     cases = [json.loads(line) for line in data.splitlines()]
-    assert len(cases) == len({row["id"] for row in cases}) == 50
-    assert {row["dialect"] for row in cases} == {
-        "ar-EG",
-        "ar-MSA",
-        "ar-SA-hejazi",
-        "ar-SA-najdi",
+    case_ids = {row["id"] for row in cases}
+    assert len(cases) == len(case_ids) == 60
+    assert Counter(row["dialect"] for row in cases) == {
+        "ar-EG": 30,
+        "ar-SA-najdi": 15,
+        "ar-SA-hejazi": 15,
     }
-    assert {row["source"] for row in cases} == {"synthetic-reviewed-pending"}
+    assert {row["source"] for row in cases} == {"synthetic"}
+    assert {row["author_id"] for row in cases} == {"codex"}
+    notices = (ROOT / "NOTICE.md").read_text(encoding="utf-8").splitlines()
+    for case_id in case_ids:
+        matches = [
+            line
+            for line in notices
+            if line.startswith("|")
+            and line.split("|", 2)[1].strip().strip("`") == case_id
+        ]
+        assert len(matches) == 1, case_id
+        assert "https://github.com/sa3d01/mizaan-eval/" in matches[0], case_id
+        assert meta["license"] in matches[0], case_id
     result = subprocess.run(
         ["mizaan", "pack", "validate", str(SEED_PACK)],
         cwd=tmp_path,
@@ -173,16 +187,16 @@ def test_pii_diagnostic_redacts_value(
     assert private_value not in error
 
 
-def test_pending_source_cannot_enter_private_test(tmp_path: Path) -> None:
+def test_unreviewed_synthetic_source_cannot_enter_private_test(tmp_path: Path) -> None:
     pending = {
         **case("draft", "ممكن نرتب الكتب حسب الموضوع؟"),
-        "source": "synthetic-reviewed-pending",
+        "source": "synthetic",
     }
     write_pack(tmp_path, [pending])
     assert validate_pack(tmp_path) == []
     write_pack(tmp_path, [case("one")], [pending])
     error = diagnostics(tmp_path)
-    assert "test.jsonl:1" in error and "synthetic-reviewed-pending" in error
+    assert "test.jsonl:1" in error and "synthetic" in error
 
 
 def test_malformed_json_and_row_types_report_each_line(tmp_path: Path) -> None:

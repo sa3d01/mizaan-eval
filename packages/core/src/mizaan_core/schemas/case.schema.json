@@ -45,8 +45,8 @@
     "expected_dialect": {"$ref": "#/$defs/dialect"},
     "tags": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/nonblank"}},
     "source": {
-      "description": "The pending synthetic source is permitted only in the development split.",
-      "enum": ["native-authored", "synthetic-reviewed", "licensed", "synthetic-reviewed-pending"]
+      "description": "Use synthetic for unreviewed model-written cases. This source is permitted only in the development split.",
+      "enum": ["native-authored", "synthetic", "synthetic-reviewed", "licensed"]
     },
     "author_id": {"$ref": "#/$defs/nonblank"}
   },

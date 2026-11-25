@@ -177,8 +177,8 @@ class _Cases:
             yield f"{location}: {cross}duplicate case id (also {previous_location})"
         else:
             self.ids[case_id] = (split, location)
-        if split != "dev" and row["source"] == "synthetic-reviewed-pending":
-            yield f"{location}: synthetic-reviewed-pending is allowed only in dev"
+        if split != "dev" and row["source"] == "synthetic":
+            yield f"{location}: synthetic is allowed only in dev"
         user_text = " ".join(
             m["content"] for m in row["messages"] if m["role"] == "user"
         )
