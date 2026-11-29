@@ -41,6 +41,19 @@ The pre-commit hooks run Ruff lint and formatting. Run `make check` for the
 full suite that CI runs on pull requests and pushes to `main`. To run a single
 check, use `make lint`, `make type-check`, `make test` or `make validate-packs`.
 
+## Quick start
+
+Requires Python 3.12 and Node.js 22.22 or later. Mizaan runs evaluations with [Promptfoo](https://github.com/promptfoo/promptfoo) and needs no model keys for the demo.
+
+```sh
+pip install ./packages/core ./packages/cli
+mizaan init my-eval && cd my-eval
+mizaan run
+mizaan gate
+```
+
+`mizaan run` evaluates the starter pack against a local demo bot and writes a per-dialect HTML report under `.mizaan/runs/`. The [CLI guide](docs/cli-v0.md) covers every command, `mizaan.yaml`, budgets and exit codes.
+
 ## Evaluation packs
 
 Validate the development seeds with `uv run --locked --package mizaan mizaan pack validate packs/spike-judge-v0`.

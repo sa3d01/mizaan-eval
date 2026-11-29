@@ -38,6 +38,7 @@ class CaseResult:
     expected_dialect: str
     task_type: str
     status: Status
+    prompt: str | None
     output: str | None
     error: str | None
     checks: Mapping[str, CheckOutcome]
@@ -89,6 +90,7 @@ def _case(row: Mapping[str, Any]) -> CaseResult:
         expected_dialect=metadata["expected_dialect"],
         task_type=metadata["task_type"],
         status=status,
+        prompt=_text((row.get("prompt") or {}).get("raw")),
         output=_text(response.get("output")),
         error=_text(error) if status == "error" else None,
         checks=checks,
