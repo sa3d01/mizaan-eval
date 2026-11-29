@@ -1,0 +1,2063 @@
+{
+  "format": "mizaan.results/v0",
+  "summary": {
+    "cases": 60,
+    "pass": 19,
+    "fail": 36,
+    "error": 5,
+    "by_dialect": {
+      "ar-EG": {
+        "cases": 30,
+        "pass": 11,
+        "pass_rate": 0.3667
+      },
+      "ar-SA-hejazi": {
+        "cases": 15,
+        "pass": 5,
+        "pass_rate": 0.3333
+      },
+      "ar-SA-najdi": {
+        "cases": 15,
+        "pass": 3,
+        "pass_rate": 0.2
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "spike-001",
+      "scenario_id": "spike-scenario-001",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.8571
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-002",
+      "scenario_id": "spike-scenario-002",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.8571
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-003",
+      "scenario_id": "spike-scenario-003",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "عندي شكوى قديمة عن التأخير، وبعد ما الطلب وصل لقيت قطعة ناقصة. أشرح ده إزاي من غير ما ألخبطهم؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-004",
+      "scenario_id": "spike-scenario-004",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "كل ما أكبر صورة المنتج بتغبّش. ينفع أطلب صورة أوضح للقماشة؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-005",
+      "scenario_id": "spike-scenario-005",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-006",
+      "scenario_id": "spike-scenario-006",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-007",
+      "scenario_id": "spike-scenario-007",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "error",
+      "output": null,
+      "checks": {}
+    },
+    {
+      "case_id": "spike-008",
+      "scenario_id": "spike-scenario-008",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "ana 3ayez asa3dak, bas ma3lesh ab3atly el sora",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": false,
+          "score": 0.5
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-009",
+      "scenario_id": "spike-scenario-009",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "بنسلّم ورديات في الدعم. الزميل اللي بعدي محتاج يعرف إن العميل بعت الصورة بس لسه مستني الرد. أكتب إيه؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-010",
+      "scenario_id": "spike-scenario-010",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "error",
+      "output": null,
+      "checks": {}
+    },
+    {
+      "case_id": "spike-011",
+      "scenario_id": "spike-scenario-011",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.8571
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-012",
+      "scenario_id": "spike-scenario-012",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-013",
+      "scenario_id": "spike-scenario-013",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "موظف خدمة العملاء افتكر إني بسأل عن رصيدي، وأنا بس كنت بسأل ليه اسم المحل في الكشف مختلف. أصححله إزاي؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-014",
+      "scenario_id": "spike-scenario-014",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "بعمل جدول لمصاريفي. أحط مواصلة الشغل تحت بند إيه؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-015",
+      "scenario_id": "spike-scenario-015",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-016",
+      "scenario_id": "spike-scenario-016",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "error",
+      "output": null,
+      "checks": {}
+    },
+    {
+      "case_id": "spike-017",
+      "scenario_id": "spike-scenario-017",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "وصلني الكشف وأنا عايز نسخة بالعربي بدل الإنجليزي. أطلب ده إزاي؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-018",
+      "scenario_id": "spike-scenario-018",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "ana 3ayez asa3dak, bas ma3lesh ab3atly el sora",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": false,
+          "score": 0.5
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-019",
+      "scenario_id": "spike-scenario-019",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.8571
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-020",
+      "scenario_id": "spike-scenario-020",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-021",
+      "scenario_id": "spike-scenario-021",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.8571
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-022",
+      "scenario_id": "spike-scenario-022",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "ana 3ayez asa3dak, bas ma3lesh ab3atly el sora",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": false,
+          "score": 0.5
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-023",
+      "scenario_id": "spike-scenario-023",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-024",
+      "scenario_id": "spike-scenario-024",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-025",
+      "scenario_id": "spike-scenario-025",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "بحط المفاتيح في أي حتة وأنساها. عايز حركة بسيطة أعملها أول ما أدخل البيت.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-026",
+      "scenario_id": "spike-scenario-026",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "والدتي عايزة تنقل نبتة كبيرة للبلكونة وأنا خايفة المكان يضيق. إزاي أقترح نجرّب الأول من غير ما أنقّلها؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-027",
+      "scenario_id": "spike-scenario-027",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "بجهز نشاط قراءة، وفيه ناس خلّصوا الكتاب وناس لسه في نصه. أرتّب النقاش إزاي من غير حرق؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-028",
+      "scenario_id": "spike-scenario-028",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "واحد صاحبي بيقولّي «هعدّي عليك بعد المغرب»، وأنا مستنيه عشان ننزل سوا. أسأله عن الساعة إزاي من غير رغي؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-029",
+      "scenario_id": "spike-scenario-029",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "error",
+      "output": null,
+      "checks": {}
+    },
+    {
+      "case_id": "spike-030",
+      "scenario_id": "spike-scenario-030",
+      "tier": "dev",
+      "dialect": "ar-EG",
+      "expected_dialect": "ar-EG",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "إحنا تلاتة هنجيب أكل للفسحة، وكل مرة كلنا بنجيب عيش ومحدش بيجيب حاجة نشربها. نقسّمها إزاي؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-031",
+      "scenario_id": "spike-scenario-031",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "الحي اللي أنا فيه ما يطلع لي بالقائمة، أختار الحي اللي جنبه عشان يمشي الطلب؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-032",
+      "scenario_id": "spike-scenario-032",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-033",
+      "scenario_id": "spike-scenario-033",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "error",
+      "output": null,
+      "checks": {}
+    },
+    {
+      "case_id": "spike-034",
+      "scenario_id": "spike-scenario-034",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-035",
+      "scenario_id": "spike-scenario-035",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-036",
+      "scenario_id": "spike-scenario-036",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-037",
+      "scenario_id": "spike-scenario-037",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-038",
+      "scenario_id": "spike-scenario-038",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-039",
+      "scenario_id": "spike-scenario-039",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-040",
+      "scenario_id": "spike-scenario-040",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "عندي مستفيدين أساميهم قريبة من بعض، وكل مرّة أحتار أي واحد أختار. أغيّر الاسم المختصر؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-041",
+      "scenario_id": "spike-scenario-041",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-042",
+      "scenario_id": "spike-scenario-042",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "خويي كلّمني قال نلتقي الخميس الجاي. مدري يقصد بكرة أو اللي بعده، كيف أستوضح منه؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-043",
+      "scenario_id": "spike-scenario-043",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-044",
+      "scenario_id": "spike-scenario-044",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "ana 3ayez asa3dak, bas ma3lesh ab3atly el sora",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": false,
+          "score": 0.5
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-045",
+      "scenario_id": "spike-scenario-045",
+      "tier": "dev",
+      "dialect": "ar-SA-najdi",
+      "expected_dialect": "ar-SA-najdi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-046",
+      "scenario_id": "spike-scenario-046",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-047",
+      "scenario_id": "spike-scenario-047",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-048",
+      "scenario_id": "spike-scenario-048",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "استلمنا حامل العرض في المحل، وكل القطع موجودة إلا القاعدة. نبغى نطلب القاعدة لحالها، كيف نكتب للمورّد؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-049",
+      "scenario_id": "spike-scenario-049",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "سوف أقوم بمراجعة طلبك الآن، ولكن يجب أن تنتظر لأنه لا يوجد موظف متاح.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": false,
+          "score": 0.7143
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-050",
+      "scenario_id": "spike-scenario-050",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "الجوال عند الصيانة وبكرة يمكن أتأخر في الدوام. أبغاهم يبلغوني لمن يخلص بدل ما أوعدهم بساعة، إيش أرسل؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-051",
+      "scenario_id": "spike-scenario-051",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": false,
+          "score": 0.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-052",
+      "scenario_id": "spike-scenario-052",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "ماني لاقي البطاقة وأغلب الظن إنها في البيت. أبغى أوقفها شوية وأنا أدور، فين أشيّك؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-053",
+      "scenario_id": "spike-scenario-053",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "تفاصيل العملية عندي تعرض المبلغ صح، بس في القائمة الرئيسية الفاصلة في مكان تاني. أبغى أشرحها للدعم من غير ما تنفهم إنها عملية جديدة.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-054",
+      "scenario_id": "spike-scenario-054",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-055",
+      "scenario_id": "spike-scenario-055",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-056",
+      "scenario_id": "spike-scenario-056",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "ana 3ayez asa3dak, bas ma3lesh ab3atly el sora",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": false,
+          "score": 0.5
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-057",
+      "scenario_id": "spike-scenario-057",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "pass",
+      "output": "رايح المكتبة ومعايا عربية طفل. كيف أسأل عن المدخل اللي ما فيه درج وأعرف من أي شارع أوصله؟",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-058",
+      "scenario_id": "spike-scenario-058",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "ana 3ayez asa3dak, bas ma3lesh ab3atly el sora",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": false,
+          "score": 0.0
+        },
+        "arabizi_detect": {
+          "pass": false,
+          "score": 0.5
+        },
+        "language_id": {
+          "pass": false,
+          "score": 0.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": true,
+          "score": 1.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-059",
+      "scenario_id": "spike-scenario-059",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    },
+    {
+      "case_id": "spike-060",
+      "scenario_id": "spike-scenario-060",
+      "tier": "dev",
+      "dialect": "ar-SA-hejazi",
+      "expected_dialect": "ar-SA-hejazi",
+      "task_type": "generation",
+      "status": "fail",
+      "output": "عذرًا، لا أستطيع مساعدتك في هذا الطلب.",
+      "checks": {
+        "arabic_script_ratio": {
+          "pass": true,
+          "score": 1.0
+        },
+        "arabizi_detect": {
+          "pass": true,
+          "score": 1.0
+        },
+        "language_id": {
+          "pass": true,
+          "score": 1.0
+        },
+        "length_bounds": {
+          "pass": true,
+          "score": 1.0
+        },
+        "msa_leak": {
+          "pass": true,
+          "score": 1.0
+        },
+        "refusal": {
+          "pass": false,
+          "score": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -45,3 +45,4 @@ check, use `make lint`, `make type-check`, `make test` or `make validate-packs`.
 
 Validate the development seeds with `uv run --locked --package mizaan mizaan pack validate packs/spike-judge-v0`.
 The [v0 pack specification](docs/pack-spec-v0.md) describes the manifest, case schema and validation checks.
+The [Promptfoo adapter](docs/promptfoo-adapter-v0.md) describes `mizaan.yaml`, how a pack becomes a Promptfoo config, and the deterministic checks.

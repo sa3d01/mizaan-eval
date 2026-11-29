@@ -1,3 +1,7 @@
 packages:
   - packages/web
   - packages/action
+# esbuild's install script only verifies its binary; Promptfoo needs it only for
+# TypeScript providers, which Mizaan does not use.
+allowBuilds:
+  esbuild: false
