@@ -125,6 +125,110 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 64
+    },
+    "suites": {
+      "description": "Packs to evaluate. Each suite runs as one promptfoo eval.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "pack"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,62}$"
+          },
+          "pack": {
+            "$ref": "#/$defs/nonblank"
+          },
+          "splits": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/split"
+            }
+          }
+        }
+      }
+    },
+    "judge": {
+      "description": "LLM judge panel. Judges arrive with issue #7; v0 runs deterministic checks only, so the panel must be empty.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "panel": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "min_pass_rate"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/nonblank"
+          },
+          "check": {
+            "enum": [
+              "arabic_script_ratio",
+              "language_id",
+              "arabizi_detect",
+              "msa_leak",
+              "refusal",
+              "length_bounds",
+              "rag_citation"
+            ]
+          },
+          "dialect": {
+            "enum": [
+              "ar-SA-najdi",
+              "ar-SA-hejazi",
+              "ar-EG",
+              "ar-MSA"
+            ]
+          },
+          "tier": {
+            "$ref": "#/$defs/split"
+          },
+          "suite": {
+            "$ref": "#/$defs/nonblank"
+          },
+          "min_pass_rate": {
+            "$ref": "#/$defs/ratio"
+          }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_requests": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cost_usd": {
+          "description": "Decimal string, for example \"5.00\", so the limit is exact.",
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]{1,6})?$"
+        }
+      }
+    },
+    "registry": {
+      "description": "Pack registry for `mizaan packs`: a local directory or github:OWNER/REPO/PATH@REF.",
+      "$ref": "#/$defs/nonblank"
     }
   },
   "$defs": {
@@ -136,6 +240,14 @@
       "type": "number",
       "minimum": 0,
       "maximum": 1
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "gate",
+        "audit",
+        "test"
+      ]
     }
   }
 }
