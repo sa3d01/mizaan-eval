@@ -1,5 +1,8 @@
 {
   "name": "mizaan-workspace",
   "private": true,
-  "packageManager": "pnpm@11.25.0"
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "promptfoo": "0.126.0"
+  }
 }
