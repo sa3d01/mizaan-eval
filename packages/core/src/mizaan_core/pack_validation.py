@@ -196,6 +196,8 @@ class _Cases:
             )
         if split != "dev" and row["source"] == "synthetic":
             yield f"{location}: synthetic is allowed only in dev"
+        if split in ("gate", "audit") and row["review_status"] != "reviewed":
+            yield f"{location}: {split} accepts only reviewed cases"
         user_text = " ".join(
             m["content"] for m in row["messages"] if m["role"] == "user"
         )
