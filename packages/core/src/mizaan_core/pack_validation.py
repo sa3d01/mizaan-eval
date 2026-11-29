@@ -49,7 +49,10 @@ def _nonfinite(_: str) -> Never:
 
 def _validator(name: str) -> Draft202012Validator:
     resource = files("mizaan_core").joinpath("schemas", f"{name}.schema.json")
-    return Draft202012Validator(json.loads(resource.read_text(encoding="utf-8")))
+    return Draft202012Validator(
+        json.loads(resource.read_text(encoding="utf-8")),
+        format_checker=Draft202012Validator.FORMAT_CHECKER,
+    )
 
 
 def _schema_errors(
@@ -142,7 +145,9 @@ class _PromptIndex:
                     if previous == normalized
                     else "near-duplicate prompt"
                 )
-                cross = "dev/test overlap: " if split != prior_split else ""
+                cross = (
+                    f"{prior_split}/{split} overlap: " if split != prior_split else ""
+                )
                 yield f"{location}: {cross}{kind} (also {prior_location})"
 
 
@@ -150,6 +155,7 @@ class _Cases:
     def __init__(self) -> None:
         self.schema = _validator("case")
         self.ids: dict[str, tuple[str, str]] = {}
+        self.scenarios: dict[str, tuple[str, str]] = {}
         self.prompts = _PromptIndex()
 
     def check(self, raw: bytes, split: str, location: str) -> Iterator[str]:
@@ -173,10 +179,21 @@ class _Cases:
         case_id = row["id"]
         if case_id in self.ids:
             previous_split, previous_location = self.ids[case_id]
-            cross = "dev/test overlap: " if split != previous_split else ""
+            cross = (
+                f"{previous_split}/{split} overlap: " if split != previous_split else ""
+            )
             yield f"{location}: {cross}duplicate case id (also {previous_location})"
         else:
             self.ids[case_id] = (split, location)
+        # A scenario's cases must share one split, or resampling and splits leak.
+        scenario_split, scenario_location = self.scenarios.setdefault(
+            row["scenario_id"], (split, location)
+        )
+        if scenario_split != split:
+            yield (
+                f"{location}: {scenario_split}/{split} overlap: "
+                f"scenario_id also used in {scenario_location}"
+            )
         if split != "dev" and row["source"] == "synthetic":
             yield f"{location}: synthetic is allowed only in dev"
         user_text = " ".join(
@@ -233,10 +250,10 @@ def validate_pack(directory: Path) -> list[str]:
             key = (info.st_dev, info.st_ino)
             if key in seen_files:
                 errors.append(
-                    f"pack.yaml: dev/test overlap: same split file as {seen_files[key]}"
+                    f"pack.yaml: {seen_files[key]}/{split} overlap: same split file"
                 )
                 continue
-            seen_files[key] = filename
+            seen_files[key] = split
             with split_path.open("rb") as stream:
                 line_count = 0
                 for line_count, raw in enumerate(stream, start=1):

@@ -2,6 +2,7 @@ import json
 import subprocess
 from collections import Counter
 from pathlib import Path
+from typing import cast
 
 import pytest
 import yaml
@@ -10,11 +11,16 @@ from mizaan_core.pack_validation import validate_pack
 ROOT = Path(__file__).resolve().parents[1]
 SEED_PACK = ROOT / "packs" / "spike-judge-v0"
 PROMPT = "ممكن تلخص لي الإعلان عن ورشة الرسم في المكتبة وتقول لي الأدوات المطلوبة؟"
+ORIGINAL_CASES = (
+    "https://github.com/sa3d01/mizaan-eval/blob/"
+    "7823ee3dda4d0b515db6ac743bbb0e8645cacb73/packs/spike-judge-v0/cases.jsonl#L"
+)
 
 
 def case(case_id: str, prompt: str = PROMPT) -> dict[str, object]:
     return {
         "id": case_id,
+        "scenario_id": f"scenario-{case_id}",
         "dialect": "ar-EG",
         "task_type": "generation",
         "register": "polite",
@@ -28,16 +34,37 @@ def case(case_id: str, prompt: str = PROMPT) -> dict[str, object]:
         "tags": [],
         "source": "synthetic-reviewed",
         "author_id": "fixture",
+        "review_status": "reviewed",
+        "provenance": {
+            "origin": "fixture",
+            "transformations": [],
+            "reviewer_ids": ["fixture-reviewer"],
+            "review_status": "reviewed",
+            "reviewed_at": "2026-11-01",
+        },
     }
+
+
+def with_provenance(row: dict[str, object], **fields: object) -> dict[str, object]:
+    provenance = cast(dict[str, object], row["provenance"])
+    return {**row, "provenance": {**provenance, **fields}}
+
+
+def unreviewed(row: dict[str, object]) -> dict[str, object]:
+    row = with_provenance(
+        row, reviewer_ids=[], review_status="unreviewed", reviewed_at=None
+    )
+    return {**row, "review_status": "unreviewed"}
 
 
 def write_pack(
     root: Path,
     dev: list[dict[str, object]],
     test: list[dict[str, object]] | None = None,
+    **tiers: list[dict[str, object]],
 ) -> None:
     # Emitting real YAML here exercises input beyond JSON-compatible manifests.
-    splits = {"dev": dev}
+    splits = {"dev": dev, **tiers}
     if test is not None:
         splits["test"] = test
     root.mkdir(exist_ok=True)
@@ -71,17 +98,17 @@ def test_seed_pack_with_installed_cli(tmp_path: Path) -> None:
     }
     assert {row["source"] for row in cases} == {"synthetic"}
     assert {row["author_id"] for row in cases} == {"codex"}
-    notices = (ROOT / "NOTICE.md").read_text(encoding="utf-8").splitlines()
-    for case_id in case_ids:
-        matches = [
-            line
-            for line in notices
-            if line.startswith("|")
-            and line.split("|", 2)[1].strip().strip("`") == case_id
-        ]
-        assert len(matches) == 1, case_id
-        assert "https://github.com/sa3d01/mizaan-eval/" in matches[0], case_id
-        assert meta["license"] in matches[0], case_id
+    assert {row["review_status"] for row in cases} == {"unreviewed"}
+    assert len({row["scenario_id"] for row in cases}) == 60
+    for line_number, row in enumerate(cases, start=1):
+        assert "license" not in row and "origin_url" not in row, row["id"]
+        provenance = row["provenance"]
+        assert provenance["origin"] == f"{ORIGINAL_CASES}{line_number}", row["id"]
+        assert provenance["review_status"] == "unreviewed", row["id"]
+        assert provenance["reviewer_ids"] == [], row["id"]
+        assert provenance["reviewed_at"] is None, row["id"]
+    notice = (ROOT / "NOTICE.md").read_text(encoding="utf-8")
+    assert f"All 60 cases in `packs/spike-judge-v0` are `{meta['license']}`" in notice
     result = subprocess.run(
         ["mizaan", "pack", "validate", str(SEED_PACK)],
         cwd=tmp_path,
@@ -221,3 +248,92 @@ def test_split_must_stay_inside_pack(tmp_path: Path, escape: str) -> None:
     manifest["splits"]["dev"] = escape
     manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     assert validate_pack(pack)
+
+
+@pytest.mark.parametrize(
+    "missing",
+    [("license", "origin_url"), ("license",), ("origin_url",)],
+    ids=["both", "license", "origin_url"],
+)
+def test_licensed_case_needs_license_and_origin_url(
+    tmp_path: Path, missing: tuple[str, ...]
+) -> None:
+    row = {
+        **case("reused"),
+        "source": "licensed",
+        "license": "CC-BY-4.0",
+        "origin_url": "https://example.org/dataset/items/reused",
+    }
+    write_pack(tmp_path, [row])
+    assert validate_pack(tmp_path) == []
+    for field in missing:
+        del row[field]
+    write_pack(tmp_path, [row])
+    error = diagnostics(tmp_path)
+    assert "dev.jsonl:1" in error
+    assert f"missing required field(s): {', '.join(missing)}" in error
+
+
+def test_original_case_may_omit_license_and_origin_url(tmp_path: Path) -> None:
+    write_pack(tmp_path, [{**case("original"), "source": "native-authored"}])
+    assert validate_pack(tmp_path) == []
+
+
+@pytest.mark.parametrize("field", ["scenario_id", "review_status", "provenance"])
+def test_new_case_fields_are_required(tmp_path: Path, field: str) -> None:
+    row = case("incomplete")
+    del row[field]
+    write_pack(tmp_path, [row])
+    assert f"missing required field(s): {field}" in diagnostics(tmp_path)
+
+
+def test_review_status_values_and_provenance_agreement(tmp_path: Path) -> None:
+    write_pack(tmp_path, [unreviewed(case("pending"))])
+    assert validate_pack(tmp_path) == []
+    write_pack(tmp_path, [{**case("unknown"), "review_status": "pending"}])
+    assert "schema review_status" in diagnostics(tmp_path)
+    mismatch = {**case("mismatch"), "review_status": "unreviewed"}
+    write_pack(tmp_path, [mismatch])
+    assert "schema provenance.review_status" in diagnostics(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("reviewer_ids", []), ("reviewed_at", None), ("reviewed_at", "2026-02-30")],
+)
+def test_reviewed_case_needs_reviewer_and_valid_date(
+    tmp_path: Path, field: str, value: object
+) -> None:
+    row = case("reviewed")
+    write_pack(tmp_path, [with_provenance(row, **{field: value})])
+    assert f"schema provenance.{field}" in diagnostics(tmp_path)
+
+
+def test_scenario_may_repeat_within_a_split_but_not_across(tmp_path: Path) -> None:
+    first = case("first")
+    second = {**case("second", "فين ألاقي قائمة الكتب؟"), "scenario_id": "shared"}
+    first["scenario_id"] = "shared"
+    write_pack(tmp_path, [first, second])
+    assert validate_pack(tmp_path) == []
+    write_pack(tmp_path, [first], gate=[second])
+    error = diagnostics(tmp_path)
+    assert "gate.jsonl:1: dev/gate overlap: scenario_id" in error
+
+
+@pytest.mark.parametrize("tier", ["gate", "audit"])
+def test_gate_and_audit_tiers_are_accepted_and_reject_synthetic(
+    tmp_path: Path, tier: str
+) -> None:
+    other = case("tiered", "فين ألاقي قائمة الكتب؟")
+    write_pack(tmp_path, [case("dev-only")], **{tier: [other]})
+    assert validate_pack(tmp_path) == []
+    write_pack(
+        tmp_path, [case("dev-only")], **{tier: [{**other, "source": "synthetic"}]}
+    )
+    error = diagnostics(tmp_path)
+    assert f"{tier}.jsonl:1" in error and "synthetic is allowed only in dev" in error
+
+
+def test_unknown_tier_is_rejected(tmp_path: Path) -> None:
+    write_pack(tmp_path, [case("dev-only")], holdout=[case("other", "فين الكتب؟")])
+    assert "pack.yaml: schema splits" in diagnostics(tmp_path)

@@ -39,7 +39,7 @@ complete. The skeleton has no application server to start.
 
 The pre-commit hooks run Ruff lint and formatting. Run `make check` for the
 full suite that CI runs on pull requests and pushes to `main`. To run a single
-check, use `make lint`, `make type-check` or `make test`.
+check, use `make lint`, `make type-check`, `make test` or `make validate-packs`.
 
 ## Evaluation packs
 

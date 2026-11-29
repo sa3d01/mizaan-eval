@@ -1,6 +1,6 @@
 UV_RUN = uv run --locked --all-packages
 
-.PHONY: dev lint type-check test check
+.PHONY: dev lint type-check test validate-packs check
 
 dev:
 	uv sync --locked --all-packages
@@ -17,4 +17,16 @@ type-check:
 test:
 	$(UV_RUN) pytest
 
-check: lint type-check test
+# Validate every pack directory; report all failures before exiting non-zero.
+validate-packs:
+	@found=0; status=0; \
+	for pack in packs/*/; do \
+		[ -d "$$pack" ] || continue; \
+		found=1; \
+		echo "Validating $$pack"; \
+		$(UV_RUN) mizaan pack validate "$$pack" || status=1; \
+	done; \
+	if [ "$$found" -eq 0 ]; then echo "No pack directories found in packs/" >&2; exit 1; fi; \
+	exit $$status
+
+check: lint type-check test validate-packs

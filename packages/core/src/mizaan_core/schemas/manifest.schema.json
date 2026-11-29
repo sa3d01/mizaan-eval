@@ -15,6 +15,8 @@
       "required": ["dev"],
       "properties": {
         "dev": {"$ref": "#/$defs/splitPath"},
+        "gate": {"$ref": "#/$defs/splitPath"},
+        "audit": {"$ref": "#/$defs/splitPath"},
         "test": {"$ref": "#/$defs/splitPath"}
       }
     }

@@ -29,3 +29,5 @@ jobs:
         run: make type-check
       - name: Test
         run: make test
+      - name: Validate packs
+        run: make validate-packs
