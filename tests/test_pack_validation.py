@@ -39,7 +39,6 @@ def case(case_id: str, prompt: str = PROMPT) -> dict[str, object]:
             "origin": "fixture",
             "transformations": [],
             "reviewer_ids": ["fixture-reviewer"],
-            "review_status": "reviewed",
             "reviewed_at": "2026-11-01",
         },
     }
@@ -51,9 +50,7 @@ def with_provenance(row: dict[str, object], **fields: object) -> dict[str, objec
 
 
 def unreviewed(row: dict[str, object]) -> dict[str, object]:
-    row = with_provenance(
-        row, reviewer_ids=[], review_status="unreviewed", reviewed_at=None
-    )
+    row = with_provenance(row, reviewer_ids=[], reviewed_at=None)
     return {**row, "review_status": "unreviewed"}
 
 
@@ -104,7 +101,7 @@ def test_seed_pack_with_installed_cli(tmp_path: Path) -> None:
         assert "license" not in row and "origin_url" not in row, row["id"]
         provenance = row["provenance"]
         assert provenance["origin"] == f"{ORIGINAL_CASES}{line_number}", row["id"]
-        assert provenance["review_status"] == "unreviewed", row["id"]
+        assert "review_status" not in provenance, row["id"]
         assert provenance["reviewer_ids"] == [], row["id"]
         assert provenance["reviewed_at"] is None, row["id"]
     notice = (ROOT / "NOTICE.md").read_text(encoding="utf-8")
@@ -287,14 +284,16 @@ def test_new_case_fields_are_required(tmp_path: Path, field: str) -> None:
     assert f"missing required field(s): {field}" in diagnostics(tmp_path)
 
 
-def test_review_status_values_and_provenance_agreement(tmp_path: Path) -> None:
+def test_review_status_values(tmp_path: Path) -> None:
     write_pack(tmp_path, [unreviewed(case("pending"))])
     assert validate_pack(tmp_path) == []
     write_pack(tmp_path, [{**case("unknown"), "review_status": "pending"}])
     assert "schema review_status" in diagnostics(tmp_path)
-    mismatch = {**case("mismatch"), "review_status": "unreviewed"}
-    write_pack(tmp_path, [mismatch])
-    assert "schema provenance.review_status" in diagnostics(tmp_path)
+
+
+def test_provenance_has_no_review_status_copy(tmp_path: Path) -> None:
+    write_pack(tmp_path, [with_provenance(case("copy"), review_status="reviewed")])
+    assert "schema provenance: failed additionalProperties" in diagnostics(tmp_path)
 
 
 @pytest.mark.parametrize(
@@ -337,3 +336,15 @@ def test_gate_and_audit_tiers_are_accepted_and_reject_synthetic(
 def test_unknown_tier_is_rejected(tmp_path: Path) -> None:
     write_pack(tmp_path, [case("dev-only")], holdout=[case("other", "فين الكتب؟")])
     assert "pack.yaml: schema splits" in diagnostics(tmp_path)
+
+
+@pytest.mark.parametrize("tier", ["gate", "audit"])
+def test_gate_and_audit_tiers_reject_unreviewed_cases(
+    tmp_path: Path, tier: str
+) -> None:
+    pending = unreviewed(case("pending", "فين ألاقي قائمة الكتب؟"))
+    write_pack(tmp_path, [case("dev-only")], **{tier: [pending]})
+    error = diagnostics(tmp_path)
+    assert f"{tier}.jsonl:1: {tier} accepts only reviewed cases" in error
+    write_pack(tmp_path, [unreviewed(case("dev-only")), pending])
+    assert validate_pack(tmp_path) == []
