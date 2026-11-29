@@ -2,7 +2,13 @@
 name = "mizaan"
 version = "0.0.0"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["mizaan-core", "typer>=0.15,<1"]
+
+[project.scripts]
+mizaan = "mizaan.main:app"
+
+[tool.uv.sources]
+mizaan-core = { workspace = true }
 
 [build-system]
 requires = ["uv_build==0.13.9"]

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mizaan evaluation case v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "scenario_id", "dialect", "task_type", "register", "domain", "difficulty",
+    "messages", "context", "reference", "criteria", "expected_dialect", "tags", "source",
+    "author_id", "review_status", "provenance"
+  ],
+  "properties": {
+    "id": {"$ref": "#/$defs/nonblank"},
+    "scenario_id": {
+      "description": "Groups cases built from one scenario. Resampling and split assignment operate on scenarios.",
+      "$ref": "#/$defs/nonblank"
+    },
+    "dialect": {"$ref": "#/$defs/dialect"},
+    "task_type": {"enum": ["comprehension", "generation", "rag", "tool_use", "safety"]},
+    "register": {"$ref": "#/$defs/nonblank"},
+    "domain": {"$ref": "#/$defs/nonblank"},
+    "difficulty": {"enum": ["easy", "medium", "hard"]},
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"enum": ["system", "user", "assistant"]},
+          "content": {"$ref": "#/$defs/nonblank"}
+        }
+      },
+      "contains": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {"role": {"const": "user"}}
+      }
+    },
+    "context": {"type": "string"},
+    "reference": {"type": "string"},
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["must_do", "must_not"],
+      "properties": {
+        "must_do": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonblank"}},
+        "must_not": {"type": "array", "items": {"$ref": "#/$defs/nonblank"}}
+      }
+    },
+    "expected_dialect": {"$ref": "#/$defs/dialect"},
+    "tags": {"$ref": "#/$defs/uniqueNonblankList"},
+    "source": {
+      "description": "Use synthetic for unreviewed model-written cases. This source is permitted only in the development split.",
+      "enum": ["native-authored", "synthetic", "synthetic-reviewed", "licensed"]
+    },
+    "author_id": {"$ref": "#/$defs/nonblank"},
+    "review_status": {
+      "description": "Saudi cases stay unreviewed until a native Saudi reviewer checks them.",
+      "$ref": "#/$defs/reviewStatus"
+    },
+    "license": {
+      "description": "Data license of the reused material. Required when source is licensed.",
+      "$ref": "#/$defs/nonblank"
+    },
+    "origin_url": {
+      "description": "URL of the reused source item. Required when source is licensed.",
+      "type": "string",
+      "pattern": "^https?://\\S+$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "transformations", "reviewer_ids", "review_status", "reviewed_at"],
+      "properties": {
+        "origin": {"$ref": "#/$defs/nonblank"},
+        "transformations": {"type": "array", "items": {"$ref": "#/$defs/nonblank"}},
+        "reviewer_ids": {"$ref": "#/$defs/uniqueNonblankList"},
+        "review_status": {"$ref": "#/$defs/reviewStatus"},
+        "reviewed_at": {
+          "type": ["string", "null"],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "if": {"properties": {"review_status": {"const": "reviewed"}}},
+      "then": {
+        "properties": {
+          "reviewer_ids": {"minItems": 1},
+          "reviewed_at": {"type": "string"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"required": ["source"], "properties": {"source": {"const": "licensed"}}},
+      "then": {"required": ["license", "origin_url"]}
+    },
+    {
+      "if": {"required": ["review_status"], "properties": {"review_status": {"const": "reviewed"}}},
+      "then": {"properties": {"provenance": {"properties": {"review_status": {"const": "reviewed"}}}}}
+    },
+    {
+      "if": {"required": ["review_status"], "properties": {"review_status": {"const": "unreviewed"}}},
+      "then": {"properties": {"provenance": {"properties": {"review_status": {"const": "unreviewed"}}}}}
+    }
+  ],
+  "$defs": {
+    "nonblank": {"type": "string", "pattern": "\\S"},
+    "uniqueNonblankList": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/nonblank"}},
+    "dialect": {"enum": ["ar-SA-najdi", "ar-SA-hejazi", "ar-EG", "ar-MSA"]},
+    "reviewStatus": {"enum": ["unreviewed", "reviewed"]}
+  }
+}
